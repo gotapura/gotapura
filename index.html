@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria dōTERRA - Especialista</title>
+    <style>
+        :root {
+            --verde-doterra: #4a7c59;
+            --bege-suave: #f9fbf9;
+            --texto: #333;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bege-suave); 
+            color: var(--texto); 
+            margin: 0;
+            padding: 0;
+        }
+
+        header { 
+            background: var(--verde-doterra); 
+            color: white; 
+            padding: 2rem; 
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container { max-width: 900px; margin: 20px auto; padding: 20px; }
+
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            margin-bottom: 30px; 
+        }
+
+        h2 { color: var(--verde-doterra); border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        select { 
+            width: 100%; 
+            padding: 12px; 
+            border-radius: 8px; 
+            border: 1px solid #ccc; 
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        .btn-consultar { 
+            background: var(--verde-doterra); 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            font-size: 16px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-consultar:hover { background: #3a6347; }
+
+        #resultado-caixa { 
+            display: none; 
+            margin-top: 20px; 
+            padding: 20px; 
+            border-left: 5px solid var(--verde-doterra); 
+            background: #f0f7f0;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background: #25d366;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>O Teu Consultor dōTERRA</h1>
+    <p>Soluções naturais para o teu dia-a-dia</p>
+</header>
+
+<div class="container">
+    <section class="card">
+        <h2>🔍 Consultoria Personalizada</h2>
+        <p>Qual é o teu foco principal hoje?</p>
+        
+        <select id="categoria-selecionada">
+            <option value="">-- Escolhe uma Categoria --</option>
+            <option value="relaxamento">Relaxamento (Stress/Sono)</option>
+            <option value="energia">Energia (Foco/Vigor)</option>
+            <option value="imunidade">Imunidade (Proteção/Saúde)</option>
+            <option value="suplementos">Suplementos (Nutrição)</option>
+            <option value="cosmeticos">Cosméticos (Pele/Beleza)</option>
+        </select>
+
+        <button class="btn-consultar" onclick="processarConsultoria()">Obter Recomendação</button>
+
+        <div id="resultado-caixa">
+            <h3 id="res-oleo"></h3>
+            <p id="res-descricao"></p>
+            <p><strong>Como usar:</strong> <span id="res-uso"></span></p>
+            <a href="#" id="link-whats" class="btn-whatsapp" target="_blank">Encomendar no WhatsApp</a>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🌿 Catálogo em Destaque</h2>
+        <p><em>(Aqui poderás listar todos os teus produtos no futuro)</em></p>
+        <div style="border: 1px dashed #ccc; padding: 10px; text-align: center;">
+            <strong>On Guard</strong> - Proteção Imunitária - 45.00€
+        </div>
+    </section>
+</div>
+
+<script>
+    // Base de dados dos óleos
+    const baseDados = {
+        relaxamento: {
+            nome: "Lavanda (Lavender)",
+            desc: "É o óleo mais conhecido para acalmar as emoções e promover um sono reparador.",
+            uso: "Difundir à noite ou aplicar 1 gota na planta dos pés.",
+            preco: "30€"
+        },
+        energia: {
+            nome: "Hortelã-Pimenta (Peppermint)",
+            desc: "Proporciona um impulso de energia natural e ajuda na clareza mental.",
+            uso: "Inalar diretamente do frasco ou aplicar nas têmporas (evitar olhos).",
+            preco: "28€"
+        },
+        imunidade: {
+            nome: "On Guard",
+            desc: "Mix patenteado para suporte do sistema imunitário contra ameaças sazonais.",
+            uso: "Difundir em casa ou diluir com óleo de coco e aplicar na coluna.",
+            preco: "45€"
+        },
+        suplementos: {
+            nome: "Lifelong Vitality Pack (LLV)",
+            desc: "Três suplementos essenciais para vitalidade, energia e bem-estar geral.",
+            uso: "Tomar as cápsulas diariamente com as refeições.",
+            preco: "100€"
+        },
+        cosmeticos: {
+            nome: "Veráge Skin Care Collection",
+            desc: "Sistema de cuidado da pele que utiliza extratos de plantas e óleos essenciais CPTG.",
+            uso: "Seguir os 4 passos: Limpeza, Toner, Sérum e Hidratante.",
+            preco: "120€"
+        }
+    };
+
+    function processarConsultoria() {
+        const categoria = document.getElementById('categoria-selecionada').value;
+        const caixa = document.getElementById('resultado-caixa');
+        
+        if (categoria && baseDados[categoria]) {
+            const item = baseDados[categoria];
+            
+            document.getElementById('res-oleo').innerText = "Recomendamos: " + item.nome;
+            document.getElementById('res-descricao').innerText = item.desc;
+            document.getElementById('res-uso').innerText = item.uso;
+            
+            // Configurar Link WhatsApp (Substituir 000000000 pelo teu número com código do país)
+            const meuNumero = "351912345678"; // Exemplo Portugal
+            const mensagem = encodeURIComponent(`Olá! Fiz a consultoria no site e gostaria de saber mais sobre o ${item.nome}.`);
+            document.getElementById('link-whats').href = `https://wa.me/${meuNumero}?text=${mensagem}`;
+            
+            caixa.style.display = 'block';
+        } else {
+            alert("Por favor, escolhe uma categoria!");
+            caixa.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
